@@ -1,0 +1,54 @@
+<section class="cards">
+  <div class="card">
+    <h3>Libros</h3>
+    <p><strong><%= counts.books %></strong></p>
+    <a class="btn" href="/books">Ver</a>
+  </div>
+  <div class="card">
+    <h3>Socios</h3>
+    <p><strong><%= counts.members %></strong></p>
+    <a class="btn" href="/members">Realizar alta de socio</a>
+  </div>
+  <div class="card">
+    <h3>Préstamos activos</h3>
+    <p><strong><%= counts.active_loans %></strong></p>
+    <a class="btn" href="/loans/new">Realizar préstamo</a>
+  </div>
+</section>
+
+<h2 style="margin-top:20px">Préstamos activos</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Libro</th>
+      <th>Socio</th>
+      <th>Inicio</th>
+      <th>Devolución</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (loans && loans.length) { %>
+      <% loans.forEach(l => { %>
+        <tr>
+          <td><%= l.book_title %></td>
+          <td><%= l.member_name %></td>
+          <td><%= l.start_date %></td>
+          <td><%= l.due_date %></td>
+          <td>
+            <form method="post" action="/loans/<%= l.id %>/return" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:6px;color:#94a3b8;font-size:.9rem">
+                <input type="checkbox" name="damaged" /> Dañado
+              </label>
+              <input type="date" name="return_date" title="Fecha real de devolución" />
+              <input type="number" step="0.01" min="0" name="fine_amount" placeholder="Multa ($) opcional" style="max-width:160px" />
+              <button class="btn" type="submit">Registrar devolución</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="5">No hay préstamos activos</td></tr>
+    <% } %>
+  </tbody>
+</table>

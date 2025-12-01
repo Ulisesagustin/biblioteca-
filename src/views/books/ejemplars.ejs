@@ -1,0 +1,45 @@
+<h2>Ejemplares de: <%= book.title %> - <%= book.author %> (ISBN <%= book.isbn %>)</h2>
+<% if (typeof error !== 'undefined' && error) { %>
+  <div style="margin:10px 0;padding:10px;border:1px solid #ef4444;color:#ef4444;border-radius:8px;background:rgba(239,68,68,.1)">
+    <%= error %>
+  </div>
+<% } %>
+<div class="actions">
+  <form method="post" action="/books/<%= book.id %>/ejemplars" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <input type="text" name="code" placeholder="Código (opcional)" />
+    <button class="btn" type="submit">Agregar ejemplar</button>
+  </form>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Código</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (ejemplars && ejemplars.length) { %>
+      <% ejemplars.forEach(e => { %>
+        <tr>
+          <td><%= e.id %></td>
+          <td><%= e.code %></td>
+          <td><%= e.status %></td>
+          <td>
+            <% if (e.status === 'disponible') { %>
+              <a class="btn" href="/loans/new?ejemplar_id=<%= e.id %>">Prestar este ejemplar</a>
+              <form method="post" action="/books/<%= book.id %>/ejemplars/<%= e.id %>/delete" style="display:inline" onsubmit="return confirm('¿Eliminar este ejemplar?');">
+                <button class="btn" type="submit">Eliminar</button>
+              </form>
+            <% } else { %>
+              <span style="color:#94a3b8">Prestado</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="4">No hay ejemplares aún</td></tr>
+    <% } %>
+  </tbody>
+</table>

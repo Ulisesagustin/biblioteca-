@@ -1,0 +1,21 @@
+<div class="actions">
+  <a class="btn" href="/members/new">Solicitar inscripción</a>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Documento</th>
+      <th>Número Socio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% members.forEach(m => { %>
+      <tr>
+        <td><%= m.name %></td>
+        <td><%= m.document_number %></td>
+        <td><%= m.membership_number %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,40 @@
+<h2>Préstamos</h2>
+<div class="actions">
+  <a class="btn" href="/loans/new">Nuevo Préstamo</a>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Libro</th>
+      <th>Socio</th>
+      <th>Inicio</th>
+      <th>Vencimiento</th>
+      <th>Devuelto</th>
+      <th>Dañado</th>
+      <th>Multa</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (loans && loans.length) { %>
+      <% loans.forEach(l => { %>
+        <tr>
+          <td><%= l.book_title %></td>
+          <td><%= l.member_name %></td>
+          <td><%= l.start_date %></td>
+          <td><%= l.due_date %></td>
+          <td><%= l.returned_at || '-' %></td>
+          <td><%= l.damaged ? 'Sí' : 'No' %></td>
+          <td>$ <%= Number(l.fine_amount || 0).toFixed(2) %></td>
+          <td>
+            <form method="post" action="/loans/<%= l.id %>/delete" onsubmit="return confirm('¿Eliminar este préstamo?');">
+              <button class="btn" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="8">No hay préstamos registrados</td></tr>
+    <% } %>
+  </tbody>
+</table>

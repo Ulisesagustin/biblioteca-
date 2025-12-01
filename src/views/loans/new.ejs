@@ -1,0 +1,35 @@
+<h2>Nuevo Préstamo</h2>
+<% if (typeof error !== 'undefined' && error) { %>
+  <div style="margin:10px 0;padding:10px;border:1px solid #ef4444;color:#ef4444;border-radius:8px;background:rgba(239,68,68,.1)">
+    <%= error %>
+  </div>
+<% } %>
+<form method="post" action="/loans">
+  <div class="grid-3">
+    <label>Buscar libro
+      <select name="ejemplar_id" required>
+        <option value="">Seleccione</option>
+        <% ejemplars.forEach(e => { %>
+          <option value="<%= e.id %>" <%= (typeof selectedEjemplarId !== 'undefined' && selectedEjemplarId === e.id) ? 'selected' : '' %>><%= e.title %> - <%= e.author %> (Ej: <%= e.code %>)</option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Socio
+      <select name="member_id" required>
+        <option value="">Seleccione</option>
+        <% members.forEach(m => { %>
+          <option value="<%= m.id %>"><%= m.name %> (#<%= m.membership_number %>)</option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Inicio
+      <input type="date" name="start_date" required min="<%= today %>" />
+    </label>
+  </div>
+  <div class="grid-2">
+    <label>Devolución
+      <input type="date" name="due_date" required min="<%= tomorrow %>" />
+    </label>
+  </div>
+  <button class="btn" type="submit">Registrar préstamo</button>
+</form>

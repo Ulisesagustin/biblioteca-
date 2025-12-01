@@ -1,0 +1,31 @@
+<div class="actions">
+  <a class="btn" href="/books/new">Nuevo Libro</a>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Autor</th>
+      <th>ISBN</th>
+      <th>Copias</th>
+      <th>Disponibles</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% books.forEach(b => { %>
+      <tr>
+        <td><%= b.title %></td>
+        <td><%= b.author %></td>
+        <td><%= b.isbn %></td>
+        <td><%= b.copies_total || 0 %></td>
+        <td><%= b.copies_available || 0 %></td>
+        <td><%= b.status %></td>
+        <td>
+          <a class="btn" href="/books/<%= b.id %>/ejemplars">Ver ejemplares</a>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

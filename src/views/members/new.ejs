@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitar inscripción - Biblioteca</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #e2e8f0;
+    }
+
+    form {
+      background-color: #1e293b;
+      padding: 1.5rem 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    input {
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      margin-top: 0.3rem;
+    }
+
+    input:focus {
+      outline: 2px solid #38bdf8;
+    }
+
+    .btn {
+      margin-top: 1rem;
+      background: linear-gradient(to right, #22c55e, #3b82f6);
+      color: white;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 0.7rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .message {
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      border-radius: 0.5rem;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .message.error {
+      background-color: #b91c1c;
+      color: #fff;
+    }
+
+    .message.success {
+      background-color: #16a34a;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h2>Solicitar inscripción</h2>
+
+  <% if (typeof error !== 'undefined') { %>
+    <div class="message error"><%= error %></div>
+  <% } %>
+
+  <% if (typeof success !== 'undefined') { %>
+    <div class="message success"><%= success %></div>
+  <% } %>
+
+  <form method="post" action="/members">
+    <div class="grid-2">
+      <label>Nombre
+        <input name="name" required value="<%= name || '' %>" />
+      </label>
+
+      <label>Documento (DNI)
+        <input name="document_number" required value="<%= document_number || '' %>" />
+      </label>
+    </div>
+    <button class="btn" type="submit">Guardar</button>
+  </form>
+</body>
+</html>
